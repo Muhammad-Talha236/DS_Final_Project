@@ -2,6 +2,8 @@
 data/
 *.csv
 *.zip
+*.pkl
+*.parquet
 
 # Virtual environments
 venv/

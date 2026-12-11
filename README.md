@@ -8,10 +8,10 @@ University Data Science Final Project (Fall 2026) — National University of Com
 
 ## Team Members & Work Distribution
 
-| Member | Roll Number | Primary Responsibilities |
-| :--- | :--- | :--- |
-| Member 1 Name (`<roll-number>`) | TBD | TBD |
-| Member 2 Name (`<roll-number>`) | TBD | TBD |
+| Member | Roll Number |
+| :--- | :--- |
+| Faiza Ali | F230739 |
+| Muhammad Talha | F230615 |
 
 ---
 
