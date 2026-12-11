@@ -1,0 +1,41 @@
+# Data (raw and processed datasets must not be committed)
+data/
+*.csv
+*.zip
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook checkpoints and temporary outputs
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Environment variables and secrets
+.env
+.env.*
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporary logs and outputs
+*.log
+*.tmp
