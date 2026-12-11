@@ -21,13 +21,13 @@ All five Phase 4 model pipelines (`data/processed/models/model_0.joblib` through
 
 Data source: [reports/model_comparison.csv](./model_comparison.csv)
 
-| Model | CV ROC-AUC (Mean ± Std) | Val ROC-AUC | Val PR-AUC | Accuracy | Precision | Recall | F1-Score | TN / FP / FN / TP |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **L1 Lasso LogReg (`C=0.1`)** | **0.7507 ± 0.0066** | **0.7516** | **0.2389** | 0.6892 | 0.1618 | **0.6815** | 0.2615 | 29,252 / 13,151 / 1,186 / 2,538 |
-| **Random Forest (`depth=16`)** | 0.7473 ± 0.0066 | 0.7504 | 0.2330 | **0.7752** | **0.1907** | 0.5499 | **0.2832** | 33,711 / 8,692 / 1,676 / 2,048 |
-| **L2 Ridge LogReg (`C=0.001`)** | 0.7468 ± 0.0069 | 0.7480 | 0.2340 | 0.6865 | 0.1589 | 0.6716 | 0.2570 | 29,166 / 13,237 / 1,223 / 2,501 |
-| **Vanilla Logistic Regression** | 0.7471 ± 0.0069 | 0.7473 | 0.2336 | 0.6872 | 0.1590 | 0.6702 | 0.2570 | 29,201 / 13,202 / 1,228 / 2,496 |
-| **Decision Tree (`depth=7`)** | 0.7216 ± 0.0061 | 0.7227 | 0.2031 | 0.6876 | 0.1545 | 0.6418 | 0.2491 | 29,328 / 13,075 / 1,334 / 2,390 |
+| Model | CV ROC-AUC (Mean ± Std) | Val ROC-AUC | Val PR-AUC | Log-Loss / Brier | Accuracy | Precision | Recall | F1-Score | TN / FP / FN / TP |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **L1 Lasso LogReg (`C=0.1`)** | **0.7507 ± 0.0066** | **0.7516** | **0.2389** | 0.5900 / 0.2021 | 0.6892 | 0.1618 | **0.6815** | 0.2615 | 29,252 / 13,151 / 1,186 / 2,538 |
+| **Random Forest (`depth=16`)** | 0.7473 ± 0.0066 | 0.7504 | 0.2330 | **0.5049 / 0.1639** | **0.7752** | **0.1907** | 0.5499 | **0.2832** | 33,711 / 8,692 / 1,676 / 2,048 |
+| **L2 Ridge LogReg (`C=0.001`)** | 0.7468 ± 0.0069 | 0.7480 | 0.2340 | 0.5938 / 0.2035 | 0.6865 | 0.1589 | 0.6716 | 0.2570 | 29,166 / 13,237 / 1,223 / 2,501 |
+| **Vanilla Logistic Regression** | 0.7472 ± 0.0068 | 0.7466 | 0.2332 | 0.5934 / 0.2032 | 0.6884 | 0.1593 | 0.6684 | 0.2572 | 29,264 / 13,139 / 1,235 / 2,489 |
+| **Decision Tree (`depth=7`)** | 0.7216 ± 0.0061 | 0.7227 | 0.2031 | 0.6063 / 0.2077 | 0.6876 | 0.1545 | 0.6418 | 0.2491 | 29,328 / 13,075 / 1,334 / 2,390 |
 
 ### Key Observations
 - **Threshold-Independent Ranking:** `L1 Lasso LogReg (C=0.1)` ranks #1 on 5-fold CV ROC-AUC (`0.7507`), Validation ROC-AUC (`0.7516`), and Validation PR-AUC (`0.2389`, a **2.96× lift** over the `0.0807` no-skill baseline). `Random Forest (depth=16)` is a close #2 on ROC-AUC (`0.7504`) and #3 on PR-AUC (`0.2330`), while `Decision Tree (depth=7)` trails significantly (`0.7227` ROC-AUC).
